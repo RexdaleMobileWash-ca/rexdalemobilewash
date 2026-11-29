@@ -20,6 +20,10 @@ _redirects carries only what the LIVE SITE itself redirects:
       to the slashed URL and a 307, being temporary, does not. _redirects is
       evaluated before asset routing, so these win.
 
+  the /index.html form of every route
+      The same handling answers /index.html and /what-we-do/index.html with a
+      307 to the slashed URL. 301 instead, for the same reason.
+
 _headers reproduces response headers the live site sends and Cloudflare does not:
 
   the four Sucuri security headers
@@ -118,9 +122,16 @@ def main():
            "# Trailing slash: the live site answers 301 here. Cloudflare's own",
            '# auto-trailing-slash handling answers 307, which passes no ranking signal.']
     red += [f'{u.rstrip("/")}  {u}  301' for u in slashed]
+    red += ['',
+            '# The same 307 problem for the file form of every route: html_handling',
+            '# answers /index.html and /what-we-do/index.html with a 307 to the',
+            '# slashed URL, leaving a second, temporarily-redirected address for every',
+            '# page. 301 them to the canonical URL instead.']
+    red += [f'{u}index.html  {u}  301' for u in urls]
     open(os.path.join(_ROOT, 'public', '_redirects'), 'w', encoding='utf-8').write(
         '\n'.join(red) + '\n')
-    print(f"  public/_redirects   favicon + old sitemap + {len(slashed)} trailing-slash rules")
+    print(f"  public/_redirects   favicon + old sitemap + {len(slashed)} trailing-slash"
+          f" + {len(urls)} index.html rules")
 
     hdr = [GENERATED, HEADERS_STATIC.rstrip(), '',
            '# Live sends `content-type: text/html; charset=UTF-8`; the asset runtime',
