@@ -13,6 +13,10 @@ _redirects carries only what the LIVE SITE itself redirects:
   /e-landing-page-sitemap.xml
       Listed in the old Yoast sitemap index (empty). 301 to the new index.
 
+  /sitemap.xml
+      Not a WordPress URL, but the conventional address crawlers and SEO tools
+      request first. 301 to the Yoast-named index rather than a 404.
+
   the no-trailing-slash form of every route
       `html_handling: auto-trailing-slash` already redirects /what-we-do to
       /what-we-do/, but it answers 307. The live site answers 301. The
@@ -115,6 +119,9 @@ def main():
            f'/favicon.ico  {FAVICON}  301', '',
            '# The old sitemap index listed an empty Elementor landing-page sitemap.',
            '/e-landing-page-sitemap.xml  /sitemap_index.xml  301', '',
+           '# /sitemap.xml is the address crawlers and SEO tools try first; the',
+           '# index is Yoast-named, so send it there instead of answering 404.',
+           '/sitemap.xml  /sitemap_index.xml  301', '',
            "# Trailing slash: the live site answers 301 here. Cloudflare's own",
            '# auto-trailing-slash handling answers 307, which passes no ranking signal.']
     red += [f'{u.rstrip("/")}  {u}  301' for u in slashed]
