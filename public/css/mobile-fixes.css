@@ -174,13 +174,15 @@
   .u-carousel .u-carousel-item .u-container-layout-1 {
     padding: 18px 14px !important;
   }
-  .u-carousel .u-carousel-item h1 {
+  .u-carousel .u-carousel-item h1,
+  .u-carousel .u-carousel-item h2:where(.rx-h1) {
     font-size: 1.75rem;
     line-height: 1.2;
     margin: 0 !important;
   }
   /* the slide headings carry per-word inline font sizes (60px, 3.75rem) */
-  .u-carousel .u-carousel-item h1 span {
+  .u-carousel .u-carousel-item h1 span,
+  .u-carousel .u-carousel-item h2:where(.rx-h1) span {
     font-size: inherit !important;
   }
   .u-carousel .u-carousel-item .u-btn-1 {
@@ -232,5 +234,47 @@
     display: inline-block;
     float: none;
     margin: 0 auto;
+  }
+}
+
+/* 5. Headings demoted from h1 to h2 (class rx-h1), at every width.
+ *
+ * Nicepage marked carousel captions and the repeated "WE MAKE YOU SHINE" /
+ * "CONTACT" bands as h1, so most pages had 2-8 of them. All but the page's
+ * own heading are h2 now, which is the SEO fix; this block is what keeps it
+ * from also being a design change. It restates the theme's `h1.u-title` rules
+ * from /css/page-<slug>.css (identical on every Nicepage page) for those h2s,
+ * at the same specificity (:where adds none) so section-specific rules still
+ * win exactly where they won over the h1, and later in the cascade so they win
+ * the ties the theme's h2 rules would otherwise take. Measured: computed
+ * font, size, colour, margins and box of every demoted heading match the h1
+ * rendering at 1440px and 375px.
+ */
+h2.u-title:where(.rx-h1) {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-weight: 400;
+  font-family: Audiowide;
+  color: #ffffff;
+}
+:where(.u-shading) h2.u-title:where(.rx-h1) {
+  color: #b3b3b3;
+}
+.u-sm h2.u-title:where(.rx-h1) {
+  font-size: 3.75rem;
+}
+.u-xs h2.u-title:where(.rx-h1) {
+  font-size: 3rem;
+}
+@media (max-width: 767px) {
+  h2.u-title:where(.rx-h1) {
+    font-size: 3.75rem;
+  }
+}
+@media (max-width: 575px) {
+  h2.u-title:where(.rx-h1) {
+    font-size: 3rem;
   }
 }
