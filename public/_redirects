@@ -11,6 +11,10 @@
 # The old sitemap index listed an empty Elementor landing-page sitemap.
 /e-landing-page-sitemap.xml  /sitemap_index.xml  301
 
+# /sitemap.xml is the address crawlers and SEO tools try first; the
+# index is Yoast-named, so send it there instead of answering 404.
+/sitemap.xml  /sitemap_index.xml  301
+
 # Trailing slash: the live site answers 301 here. Cloudflare's own
 # auto-trailing-slash handling answers 307, which passes no ranking signal.
 /about-us  /about-us/  301
@@ -30,3 +34,26 @@
 /water-tanker-service  /water-tanker-service/  301
 /what-we-do  /what-we-do/  301
 /who-we-service  /who-we-service/  301
+
+# The same 307 problem for the file form of every route: html_handling
+# answers /index.html and /what-we-do/index.html with a 307 to the
+# slashed URL, leaving a second, temporarily-redirected address for every
+# page. 301 them to the canonical URL instead.
+/index.html  /  301
+/about-us/index.html  /about-us/  301
+/author/admin/index.html  /author/admin/  301
+/blog-post-title/index.html  /blog-post-title/  301
+/buildings/index.html  /buildings/  301
+/contact-us/index.html  /contact-us/  301
+/de-icing-service/index.html  /de-icing-service/  301
+/fleet-washing/index.html  /fleet-washing/  301
+/garbage-rooms/index.html  /garbage-rooms/  301
+/graffiti-removal/index.html  /graffiti-removal/  301
+/heavy-equipment-washing/index.html  /heavy-equipment-washing/  301
+/lookbook/index.html  /lookbook/  301
+/parking-underground/index.html  /parking-underground/  301
+/residential/index.html  /residential/  301
+/storefronts-3/index.html  /storefronts-3/  301
+/water-tanker-service/index.html  /water-tanker-service/  301
+/what-we-do/index.html  /what-we-do/  301
+/who-we-service/index.html  /who-we-service/  301

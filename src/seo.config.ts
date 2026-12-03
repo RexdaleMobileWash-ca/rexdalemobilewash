@@ -160,7 +160,9 @@ const SHARE: Record<string, Share> = {
 const PORTED_SHARE: Record<string, Omit<Share, 'url'>> = {
   [`${IMG}/2020/12/image-1.jpg`]: {
     width: 1193, height: 1800,
-    alt: 'Pressure washing work from the Rexdale Mobile Wash lookbook',
+    // The lookbook images are the theme's demo gallery (fashion stock
+    // photography), not the company's work, so the alt describes the photo.
+    alt: 'A person in a red cap and grey sweater facing a painted brick wall',
   },
   [`${IMG}/2020/12/logoclear-1.png`]: {
     width: 1142, height: 264,
@@ -192,10 +194,34 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
- * keeps Yoast's description exactly as written.
+ * Only a handful of pages are touched, and each for a stated reason. Every
+ * other page keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
+  // Typos in Yoast's own descriptions, which Google shows word for word in the
+  // snippet. Same sentences, spelling and grammar fixed, nothing added: home
+  // read "a leader dependable mobile pressure washing ... services" and named
+  // the company "Rexdale Mobile Pressure Washing"; /parking-underground/ read
+  // "largest company’s", "What ever" and "florr surface"; /storefronts-3/ read
+  // "we'll care of" (missing "take").
+  home:
+    'Rexdale Mobile Wash is a leading, dependable provider of mobile pressure ' +
+    'washing and industrial cleaning services in the GTA for over 50 years!',
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
+  'storefronts-3':
+    "Curb appeal is everything. We'll take care of the sticky gum and grunge " +
+    'on and around your storefront so you can take care of your customers!',
+  // The live site's own copy, but at 196 and 208 characters Google cuts both
+  // off mid-sentence (bin/check-seo.mjs warns above 160). Shortened using only
+  // what each page itself states.
+  buildings:
+    'Mobile high-pressure washing and power scrubbing for large and small ' +
+    'building exteriors and interiors, from Rexdale Mobile Wash.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc., 41 Shaft Rd, Etobicoke, ON. Call ' +
+    '1 (416) 244-6497 or email us about mobile pressure washing.',
   // The live page carries /de-icing-service/'s description word for word — a
   // copy-paste in Yoast that leaves two pages competing on the same snippet
   // while saying nothing about bulk water. Replaced with this page's own copy.
@@ -206,9 +232,12 @@ const DESCRIPTIONS: Record<string, string> = {
   // The four pages below carry no description at all on the live site, so the
   // snippet is whatever Google scrapes — on these four, that is the navigation
   // menu, which is the same on every page.
+  // /lookbook/ is the theme's demo gallery: eight fashion stock photos, no
+  // pressure-washing work. Described honestly, as the two placeholder pages
+  // below are; whether it should stay published is the client's call.
   lookbook:
-    'A gallery of pressure washing, graffiti removal and industrial cleaning ' +
-    'work by Rexdale Mobile Wash across the Greater Toronto Area.',
+    'The Lookbook page on the Rexdale Mobile Wash website. For our mobile ' +
+    'pressure washing and industrial cleaning across the GTA, see What We Do.',
   '404':
     'That page could not be found. Rexdale Mobile Wash provides mobile ' +
     'pressure washing and industrial cleaning across the GTA — call ' +
@@ -224,6 +253,39 @@ const DESCRIPTIONS: Record<string, string> = {
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
 };
+
+/**
+ * Titles the live site has wrong.
+ *
+ * The home page is titled "Home ~ Rexdale Mobile Wash Inc.", which spends the
+ * first word of the search result on "Home" and never says what the business
+ * does or where. Replaced with the service and area the page itself states
+ * ("mobile pressure washing ... in the GTA"). Every other page keeps its title.
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash Inc.',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titleFor(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
+
+/**
+ * Keep og:title / og:description in step with an overridden title or
+ * description, so a share card never says something different from the
+ * search snippet. Pages without an override are returned untouched.
+ */
+export function syncOg(slug: string, og: [string, string][]): [string, string][] {
+  const t = TITLES[slug];
+  const d = DESCRIPTIONS[slug];
+  if (!t && !d) return og;
+  return og.map(([p, c]): [string, string] => {
+    if (p === 'og:title' && t) return [p, t];
+    if (p === 'og:description' && d) return [p, d];
+    return [p, c];
+  });
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
@@ -389,6 +451,11 @@ export function enrichJsonLd(
 
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
+  // Where the title or description is overridden above, the WebPage node says
+  // the same thing as the <title> and meta description instead of Yoast's old copy.
+  if (webpage && TITLES[slug] && 'name' in webpage) webpage.name = TITLES[slug];
+  if (webpage && DESCRIPTIONS[slug] && 'description' in webpage)
+    webpage.description = DESCRIPTIONS[slug];
 
   const service = SERVICES[slug];
   if (service && org) {

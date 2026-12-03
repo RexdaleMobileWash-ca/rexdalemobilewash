@@ -89,6 +89,15 @@ for (const file of walk(dist)) {
   else if (decode(description).length > DESC_MAX)
     warn(`description is ${decode(description).length} chars (>${DESC_MAX}, will be truncated)`);
 
+  // --- h1 ----------------------------------------------------------------
+  // One <h1> per page: the page's own heading. The Nicepage markup the port
+  // copied marks carousel captions and repeated "CONTACT" / "WE MAKE YOU
+  // SHINE" bands as h1 too (up to 8 on the home page), so every page told
+  // crawlers it had several competing main topics. They are h2 now; this
+  // stops them coming back if src/html/ is regenerated from the capture.
+  const h1 = (html.slice(head.length).match(/<h1\b/gi) || []).length;
+  if (h1 !== 1) fail(`${h1} <h1> elements (want exactly 1)`);
+
   // --- canonical ---------------------------------------------------------
   // The 404 is the one page with nothing to be canonical to: it is served for
   // every unknown URL, so any href it named would be a lie about a different page.
