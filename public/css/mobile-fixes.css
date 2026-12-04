@@ -234,3 +234,12 @@
     margin: 0 auto;
   }
 }
+
+/* SEO 2026-12-04: pages keep a single <h1>; extra headings that were <h1>
+   are now <h2 class="u-h1-demoted">. Zero-class specificity (same as the
+   theme's bare h1/h2 rules, later in source order) so they keep the theme's
+   h1 sizing while any section-specific .u-text-N rule still wins. */
+h2:where(.u-h1-demoted) {
+  font-size: 2.25rem;
+  margin: 0.67em 0;
+}
