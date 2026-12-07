@@ -223,6 +223,23 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // The four below are Yoast's own copy, kept as close to the original wording
+  // as possible. buildings (196 chars) and contact-us (208) ran past the ~160
+  // Google shows, so the snippet was cut mid-sentence; contact-us also named the
+  // business "Rexdale Mobile Truck Wash", which is not its name. The other two
+  // only lose typos ("company's", "florr", "we'll care of").
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, for businesses and industrial real estate across the GTA.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc., 41 Shaft Rd, Etobicoke. Call 1 (416) ' +
+    '244-6497 for mobile pressure washing and industrial cleaning in the GTA.',
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
+  'storefronts-3':
+    "Curb appeal is everything. We'll take care of the sticky gum and grunge on " +
+    'and around your storefront so you can take care of your customers!',
 };
 
 /** The description to render: an override where one exists, else the ported value. */
@@ -389,6 +406,14 @@ export function enrichJsonLd(
 
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
+
+  // The one place a ported value is replaced rather than filled in: where the
+  // meta description is overridden above, Yoast's WebPage.description still
+  // carries the old text (on /water-tanker-service/ that is /de-icing-service/'s
+  // copy), so the graph would contradict the page's own meta tag.
+  if (webpage && DESCRIPTIONS[slug] && 'description' in webpage) {
+    webpage.description = DESCRIPTIONS[slug];
+  }
 
   const service = SERVICES[slug];
   if (service && org) {
