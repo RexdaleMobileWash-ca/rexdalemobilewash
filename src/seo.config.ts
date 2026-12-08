@@ -218,6 +218,14 @@ const DESCRIPTIONS: Record<string, string> = {
   // live site publishes and lists in its sitemaps. See "Two thin pages" in the
   // README — whether they should stay indexed at all is the client's call, and
   // this file does not make it.
+  // Yoast's descriptions on these two run to 196 and 208 characters and are cut
+  // mid-sentence in results. Shortened from the pages' own wording, nothing added.
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, from Rexdale Mobile Wash.',
+  'contact-us':
+    'Safety, environment, image and return on investment matter to your ' +
+    'business. Contact Rexdale Mobile Wash Inc. now.',
   'blog-post-title':
     'A placeholder post on the Rexdale Mobile Wash website. For our services, ' +
     'see What We Do — pressure washing and industrial cleaning across the GTA.',

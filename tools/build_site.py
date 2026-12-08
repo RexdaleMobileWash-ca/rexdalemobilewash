@@ -223,6 +223,10 @@ def rewrite(text):
     for host in ('https://www.rexdalemobilewash.ca', 'http://www.rexdalemobilewash.ca',
                  'https://rexdalemobilewash.ca',      'http://rexdalemobilewash.ca'):
         text = text.replace(host + '/', '/').replace(host + '"', '/"')
+    # The Nicepage call buttons link to `tel:1 (416) 244-6497` — spaces and
+    # parentheses inside a tel: URI, with no `+`. Some dialers refuse it and none
+    # can tell it is a Canadian number. RFC 3966 global form, same number.
+    text = text.replace('href="tel:1 (416) 244-6497"', 'href="tel:+14162446497"')
     text = wire_contact_form(text)
     return text
 
