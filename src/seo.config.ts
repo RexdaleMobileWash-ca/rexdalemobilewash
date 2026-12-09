@@ -192,7 +192,7 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
+ * Each page here is touched for a stated reason. Every other page
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
@@ -223,7 +223,60 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // SEO/PPC pass 2026-12-09. The two below run past 160 characters, so Google
+  // truncates them mid-sentence; each is the page's own description, shortened.
+  buildings:
+    'Rexdale Mobile Wash provides high pressure washing and power scrubbing ' +
+    'for large and small building exteriors and interiors.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc. for mobile pressure washing and ' +
+    'industrial cleaning in the GTA. Call 1 (416) 244-6497.',
+  // The three below are the live descriptions with their typos corrected
+  // ("a leader dependable", "company’s", "What ever the florr", "we'll care
+  // of") — a snippet with spelling errors is the first thing an ad or search
+  // visitor reads. Wording and claims are otherwise the page's own.
+  home:
+    'Rexdale Mobile Wash is a leader in dependable mobile pressure washing ' +
+    'and industrial cleaning services in the GTA for over 50 years!',
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
+  'storefronts-3':
+    "Curb appeal is everything. We'll take care of the sticky gum and grunge " +
+    'on and around your storefront so you can take care of your customers!',
 };
+
+/**
+ * Titles the live site has wrong. Only the home page: "Home ~ Rexdale Mobile
+ * Wash Inc." says nothing about the service or the area, on the page most
+ * searches and ads land on. The replacement uses the page's own words
+ * ("mobile pressure washing … in the GTA").
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash Inc.',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titleFor(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
+
+/**
+ * Keep og:title and og:description in step with an overridden title or
+ * description, so a share card never says something the page head does not.
+ */
+export function syncOg(
+  og: [string, string][],
+  title: string,
+  description: string | undefined,
+  slug: string,
+): [string, string][] {
+  return og.map(([p, c]) => {
+    if (p === 'og:title' && slug in TITLES) return [p, title];
+    if (p === 'og:description' && description && slug in DESCRIPTIONS) return [p, description];
+    return [p, c];
+  });
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
