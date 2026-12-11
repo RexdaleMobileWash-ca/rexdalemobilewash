@@ -17,7 +17,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import imageHosts from '../../image-hosts.json';
-import { shareImage, describe, dedupeOg, enrichJsonLd, robotsFor } from '../seo.config';
+import { shareImage, describe, titleFor, dedupeOg, enrichJsonLd, robotsFor } from '../seo.config';
 
 interface Props {
   slug: string;
@@ -94,7 +94,7 @@ const preloadHero = HERO_SLIDE_1_SLUGS.has(slug);
     <meta charset="UTF-8" />
     <meta name="viewport" content={viewport} />
     {profile && <link rel="profile" href={profile} />}
-    <title>{title}</title>
+    <title>{titleFor(slug, title)}</title>
     {description && <meta name="description" content={description} />}
     {robots && <meta name="robots" content={robots} />}
     {canonical && <link rel="canonical" href={canonical} />}
