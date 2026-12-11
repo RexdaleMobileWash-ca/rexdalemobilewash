@@ -223,7 +223,30 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // These two run past the ~160 characters Google shows (196 and 208 on the
+  // live site), so the snippet is cut mid-sentence. Shortened from each page's
+  // own copy and the address and phone printed on the page.
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, from Rexdale Mobile Wash.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc., 41 Shaft Rd, Etobicoke, ON M9W 4M3. ' +
+    'Call 1 (416) 244-6497 for mobile pressure washing.',
 };
+
+/**
+ * Titles the live site has wrong. The home page's is "Home ~ Rexdale Mobile
+ * Wash Inc.", which names neither the service nor the area. The replacement
+ * uses only what the page itself says: mobile pressure washing, in the GTA.
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titleFor(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
