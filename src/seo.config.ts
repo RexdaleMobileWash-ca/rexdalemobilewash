@@ -192,7 +192,7 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
+ * Only a handful of pages are touched, and each for a stated reason. Every other page
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
@@ -223,6 +223,14 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // The two Yoast descriptions below run past 190 characters and are cut
+  // off in results. Shortened from their own wording; nothing added.
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc. for mobile truck washing that supports ' +
+    'safety, the environment, your image and your return on investment.',
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, from Rexdale Mobile Wash.',
 };
 
 /** The description to render: an override where one exists, else the ported value. */
