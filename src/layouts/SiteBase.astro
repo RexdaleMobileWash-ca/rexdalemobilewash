@@ -17,7 +17,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import imageHosts from '../../image-hosts.json';
-import { shareImage, describe, dedupeOg, enrichJsonLd, robotsFor } from '../seo.config';
+import { shareImage, describe, dedupeOg, enrichJsonLd, robotsFor, titled } from '../seo.config';
 
 interface Props {
   slug: string;
@@ -60,6 +60,7 @@ const {
 // See the comments in src/seo.config.ts for why each addition exists, and
 // bin/check-seo.mjs, which fails the build if any of it stops arriving.
 const description = describe(slug, Astro.props.description);
+const pageTitle = titled(slug, title);
 const robots = robotsFor(slug, portedRobots);
 const share = shareImage(slug, portedOg);
 const og = dedupeOg(portedOg);
@@ -94,7 +95,7 @@ const preloadHero = HERO_SLIDE_1_SLUGS.has(slug);
     <meta charset="UTF-8" />
     <meta name="viewport" content={viewport} />
     {profile && <link rel="profile" href={profile} />}
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     {robots && <meta name="robots" content={robots} />}
     {canonical && <link rel="canonical" href={canonical} />}
