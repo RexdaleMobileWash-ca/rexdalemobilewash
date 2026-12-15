@@ -192,7 +192,7 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
+ * Only a handful of pages are touched, and each for a stated reason. Every other page
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
@@ -223,7 +223,46 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // The two Yoast descriptions below run to 208 and 196 characters and are cut
+  // off in results. Shortened from each page's own wording; nothing added.
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc. for mobile truck washing that supports ' +
+    'safety, the environment, your image and your return on investment.',
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, from Rexdale Mobile Wash.',
+  // The Yoast description reads "largest company’s" and "florr surface".
+  // Spelling corrected; wording otherwise unchanged.
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
 };
+
+/**
+ * Titles the live site has wrong.
+ *
+ * The home page's Yoast title is "Home ~ Rexdale Mobile Wash Inc.", which names
+ * neither the service nor the area. Rebuilt from the page's own description
+ * ("mobile pressure washing ... in the GTA"). Every other page keeps its title.
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash Inc.',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titled(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
+
+/**
+ * og:description follows a DESCRIPTIONS override too, so a corrected or
+ * shortened description does not survive uncorrected in the share card.
+ */
+export function overrideOgDescription(slug: string, og: [string, string][]): [string, string][] {
+  const d = DESCRIPTIONS[slug];
+  if (!d) return og;
+  return og.map(([p, c]) => (p === 'og:description' ? [p, d] : [p, c]) as [string, string]);
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
@@ -389,6 +428,9 @@ export function enrichJsonLd(
 
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
+  // Where DESCRIPTIONS overrides the meta description, the WebPage node carries
+  // the same text, so the snippet and the structured data never disagree.
+  if (webpage && slug in DESCRIPTIONS && page.description) webpage.description = page.description;
 
   const service = SERVICES[slug];
   if (service && org) {
