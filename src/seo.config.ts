@@ -231,6 +231,11 @@ const DESCRIPTIONS: Record<string, string> = {
   buildings:
     'High pressure washing and power scrubbing for large and small building ' +
     'exteriors and interiors, from Rexdale Mobile Wash.',
+  // The Yoast description reads "largest company’s" and "florr surface".
+  // Spelling corrected; wording otherwise unchanged.
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
 };
 
 /**
@@ -247,6 +252,16 @@ const TITLES: Record<string, string> = {
 /** The title to render: an override where one exists, else the ported value. */
 export function titled(slug: string, ported: string): string {
   return TITLES[slug] ?? ported;
+}
+
+/**
+ * og:description follows a DESCRIPTIONS override too, so a corrected or
+ * shortened description does not survive uncorrected in the share card.
+ */
+export function overrideOgDescription(slug: string, og: [string, string][]): [string, string][] {
+  const d = DESCRIPTIONS[slug];
+  if (!d) return og;
+  return og.map(([p, c]) => (p === 'og:description' ? [p, d] : [p, c]) as [string, string]);
 }
 
 /** The description to render: an override where one exists, else the ported value. */
@@ -413,6 +428,9 @@ export function enrichJsonLd(
 
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
+  // Where DESCRIPTIONS overrides the meta description, the WebPage node carries
+  // the same text, so the snippet and the structured data never disagree.
+  if (webpage && slug in DESCRIPTIONS && page.description) webpage.description = page.description;
 
   const service = SERVICES[slug];
   if (service && org) {
