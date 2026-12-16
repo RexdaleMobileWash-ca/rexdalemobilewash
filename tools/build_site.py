@@ -224,6 +224,14 @@ def rewrite(text):
                  'https://rexdalemobilewash.ca',      'http://rexdalemobilewash.ca'):
         text = text.replace(host + '/', '/').replace(host + '"', '/"')
     text = wire_contact_form(text)
+    # The live markup's tel: hrefs carry the display text, spaces and brackets
+    # included ("tel:1 (416) 244-6497"). RFC 3966 wants a global number, and some
+    # dialers and the click-to-call trackers used for PPC do not parse the
+    # display form. The visible text is untouched; only the href becomes E.164.
+    text = text.replace('href="tel:1 (416) 244-6497"', 'href="tel:+14162446497"')
+    # WordPress's comment form on the placeholder post links to /wp-login.php,
+    # which does not exist on this site (404). Keep the sentence, drop the dead link.
+    text = re.sub(r'<a href="/wp-login\.php[^"]*">([^<]*)</a>', r'\1', text)
     return text
 
 # With the trailing slash. Astro's `trailingSlash: 'always'` answers the unslashed
