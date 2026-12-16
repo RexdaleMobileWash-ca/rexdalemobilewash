@@ -115,6 +115,9 @@ def main():
            f'/favicon.ico  {FAVICON}  301', '',
            '# The old sitemap index listed an empty Elementor landing-page sitemap.',
            '/e-landing-page-sitemap.xml  /sitemap_index.xml  301', '',
+           '# /sitemap.xml is the first address crawlers and SEO tools try; the index',
+           '# lives at /sitemap_index.xml (robots.txt names it), so point one at the other.',
+           '/sitemap.xml  /sitemap_index.xml  301', '',
            "# Trailing slash: the live site answers 301 here. Cloudflare's own",
            '# auto-trailing-slash handling answers 307, which passes no ranking signal.']
     red += [f'{u.rstrip("/")}  {u}  301' for u in slashed]
