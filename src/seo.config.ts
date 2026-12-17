@@ -192,7 +192,7 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
+ * Only the pages below are touched, each for a stated reason. Every other page
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
@@ -222,8 +222,47 @@ const DESCRIPTIONS: Record<string, string> = {
     'A placeholder post on the Rexdale Mobile Wash website. For our services, ' +
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
-    'Posts published by admin on the Rexdale Mobile Wash website.',
+    'Posts published by admin on the Rexdale Mobile Wash website — mobile ' +
+    'pressure washing and industrial cleaning in the GTA.',
+  // Too long for a search snippet (196 and 208 characters), so Google cuts them
+  // mid-sentence. Shortened using only each page's own words: /buildings/ keeps
+  // Yoast's sentence minus its preamble; /contact-us/ uses the address and
+  // phone number from its own contact block and the services named on the page.
+  buildings:
+    'Rexdale Mobile Wash provides high pressure washing and power scrubbing ' +
+    'for large and small building exteriors and interiors.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash Inc., 41 Shaft Rd, Etobicoke. Call ' +
+    '1 (416) 244-6497 for mobile pressure washing and industrial cleaning.',
 };
+
+/**
+ * Titles the live site has wrong.
+ *
+ * The home page is titled "Home ~ Rexdale Mobile Wash Inc." — the page most
+ * searches and ads land on names neither the service nor the area. The words
+ * are the page's own ("mobile pressure washing ... in the GTA").
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash Inc.',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titled(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
+
+/**
+ * Keep og:title / og:description in step with an overridden title or
+ * description, so a share card does not contradict the search snippet. Pages
+ * with no override are returned unchanged.
+ */
+export function syncOg(slug: string, og: [string, string][]): [string, string][] {
+  const d = DESCRIPTIONS[slug];
+  const t = TITLES[slug];
+  return og.map(([p, c]): [string, string] =>
+    p === 'og:description' && d ? [p, d] : p === 'og:title' && t ? [p, t] : [p, c]);
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
@@ -389,6 +428,10 @@ export function enrichJsonLd(
 
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
+  // An overridden title or description must not leave the old Yoast text in
+  // the WebPage node, or the structured data contradicts the page head.
+  if (webpage && DESCRIPTIONS[slug] && 'description' in webpage) webpage.description = DESCRIPTIONS[slug];
+  if (webpage && TITLES[slug] && 'name' in webpage) webpage.name = TITLES[slug];
 
   const service = SERVICES[slug];
   if (service && org) {
