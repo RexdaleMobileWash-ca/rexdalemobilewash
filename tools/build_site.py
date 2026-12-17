@@ -224,6 +224,17 @@ def rewrite(text):
                  'https://rexdalemobilewash.ca',      'http://rexdalemobilewash.ca'):
         text = text.replace(host + '/', '/').replace(host + '"', '/"')
     text = wire_contact_form(text)
+    # The live markup's tel: hrefs carry the display text, spaces and brackets
+    # included ("tel:1 (416) 244-6497"). RFC 3966 wants a global number, and some
+    # dialers and click-to-call trackers do not parse the display form. The
+    # visible text is untouched; only the href becomes E.164.
+    text = text.replace('href="tel:1 (416) 244-6497"', 'href="tel:+14162446497"')
+    # WordPress's comment form on the placeholder post links to /wp-login.php,
+    # which does not exist on this site (404). Keep the sentence, drop the link.
+    text = re.sub(r'<a href="/wp-login\.php[^"]*">([^<]*)</a>', r'\1', text)
+    # NOTE: the one-<h1>-per-page change (2026-12-17) is made in src/html/*, not
+    # here; a re-port must re-apply it (see the heading-level block at the top
+    # of public/css/mobile-fixes.css).
     return text
 
 # With the trailing slash. Astro's `trailingSlash: 'always'` answers the unslashed
