@@ -234,6 +234,17 @@ const DESCRIPTIONS: Record<string, string> = {
   'contact-us':
     'Contact Rexdale Mobile Wash Inc., 41 Shaft Rd, Etobicoke. Call ' +
     '1 (416) 244-6497 for mobile pressure washing and industrial cleaning.',
+  // Yoast's "is a leader dependable ..." is missing a word. This is the home
+  // page's own opening sentence ("For over 50 years Rexdale Mobile wash has
+  // been a leader in providing dependable ..."), trimmed to snippet length.
+  home:
+    'For over 50 years Rexdale Mobile Wash has been a leader in dependable ' +
+    'mobile pressure washing and industrial cleaning services in the GTA.',
+  // Yoast's text with its spelling corrected ("company’s", "What ever",
+  // "florr"); the wording is otherwise the client's own.
+  'parking-underground':
+    'Let us show you why the largest companies choose us to service their ' +
+    'parking undergrounds. Whatever the floor surface, we will make it shine!',
 };
 
 /**
