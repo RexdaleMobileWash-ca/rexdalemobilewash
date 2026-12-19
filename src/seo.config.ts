@@ -223,7 +223,34 @@ const DESCRIPTIONS: Record<string, string> = {
     'see What We Do — pressure washing and industrial cleaning across the GTA.',
   'author-admin':
     'Posts published by admin on the Rexdale Mobile Wash website.',
+  // The two below are the live page's own Yoast descriptions, cut to fit the
+  // ~160-character snippet (196 and 208 characters as ported, so Google
+  // truncated both mid-sentence). Same claims, same wording, nothing added
+  // beyond the phone number already in every page's header and footer.
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'exteriors and interiors, trusted by businesses and industrial real estate suppliers.',
+  'contact-us':
+    'Safety, environment, image and return on investment matter to your ' +
+    'business. Contact Rexdale Mobile Wash Inc. now: 1 (416) 244-6497.',
 };
+
+/**
+ * Titles the live site has wrong.
+ *
+ * Only the home page: its Yoast title is "Home ~ Rexdale Mobile Wash Inc.",
+ * which spends the most valuable title on the site on the word "Home" and says
+ * nothing about the service. The replacement uses the page's own description
+ * ("mobile pressure washing ... in the GTA") and keeps Yoast's " ~ " suffix.
+ */
+const TITLES: Record<string, string> = {
+  home: 'Mobile Pressure Washing in the GTA ~ Rexdale Mobile Wash Inc.',
+};
+
+/** The title to render: an override where one exists, else the ported value. */
+export function titleFor(slug: string, ported: string): string {
+  return TITLES[slug] ?? ported;
+}
 
 /** The description to render: an override where one exists, else the ported value. */
 export function describe(slug: string, ported?: string): string | undefined {
