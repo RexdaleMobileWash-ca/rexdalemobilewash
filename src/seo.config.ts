@@ -437,6 +437,16 @@ export function enrichJsonLd(
     for (const [k, v] of Object.entries(fill)) if (!(k in org)) org[k] = v;
   }
 
+  // Yoast's WebSite node advertises a site search at /?s=…, a WordPress
+  // feature. The static site has no search: /?s=fleet returns the home page.
+  // Structured data must not promise an action the site cannot perform.
+  const website = graph.find((n: Node) => typesOf(n).includes('WebSite')) as Node | undefined;
+  if (website && Array.isArray(website.potentialAction)) {
+    const kept = website.potentialAction.filter((a: Node) => !typesOf(a).includes('SearchAction'));
+    if (kept.length) website.potentialAction = kept;
+    else delete website.potentialAction;
+  }
+
   const webpage = graph.find((n: Node) => typesOf(n).includes('WebPage')) as Node | undefined;
   if (webpage && PAGE_TYPE[slug]) addType(webpage, PAGE_TYPE[slug]);
   // An overridden title or description must not leave the old Yoast text in
