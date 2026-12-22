@@ -4,7 +4,8 @@
  * generated from that: the small-screen rules carry pixel margins that were
  * measured for a 1200px stage, so on a phone they push blocks on top of each
  * other. It loads AFTER /css/page-<slug>.css so it wins on equal specificity,
- * and every rule sits in a max-width query, so the desktop rendering the client
+ * and every rule but the heading-level block (one <h1> per page, which renders
+ * identically by construction) sits in a max-width query, so the desktop rendering the client
  * signed off on is byte-for-byte untouched.
  *
  * What it corrects, on a 400px-wide phone unless a block says otherwise:
@@ -26,6 +27,90 @@
  *      its own slide, and the 48-60px headings overflow a 340px box. Slides get
  *      a real height and their content is centred in it.
  */
+
+/* ---------------------------------------------------------------------------
+ * One <h1> per page (SEO, 2026-12-17).
+ *
+ * The Nicepage pages shipped up to eight <h1>s each — every carousel slide, the
+ * "WE MAKE YOU SHINE" band and the "CONTACT" band were all <h1>. Each page now
+ * keeps one: its page title (on the home page "WELCOME TO REXDALE MOBILE WASH",
+ * on /about-us/ "ABOUT REXDALE MOBILE WASH INC.", which was an <h3>). The rest
+ * are <h2 class="u-h1-demoted">.
+ *
+ * The rules below are the theme's own h1 rules (hello-elementor, nicepage.css,
+ * media.css and the per-page sheet, whose h1 rules are identical on all 15
+ * Nicepage pages), with `h1` rewritten as `h2:where(.u-h1-demoted)`. :where()
+ * adds no specificity, so each copy has exactly the specificity of the h1 rule
+ * it mirrors: section rules (.u-section-N .u-text-N) still win as they did, and
+ * because this file loads after the page sheet, the copies beat the theme's own
+ * h2 rules of equal specificity. Net effect: the demoted headings render as
+ * they did when they were <h1>. They sit at the top of this file so the phone
+ * corrections below keep their precedence over them.
+ * ------------------------------------------------------------------------- */
+h2:where(.u-h1-demoted) { margin-block-start:.5rem; margin-block-end:1rem; font-family:inherit; font-weight:500; line-height:1.2; color:inherit; }
+h2:where(.u-h1-demoted) { font-size:2.5rem; }
+h2:where(.u-h1-demoted) { font-size: 2em; margin: 0.67em 0; }
+.u-body h2:where(.u-h1-demoted) { padding: 0; }
+h2:where(.u-h1-demoted) { margin-top: 0; margin-bottom: 0.5rem; line-height: 1.2; font-weight: 500; color: inherit; }
+h2:where(.u-h1-demoted) { font-size: 2.25rem; }
+h2:where(.u-h1-demoted) { font-family: Roboto,sans-serif; }
+h2:where(.u-h1-demoted).u-title { font-size: 4.5rem; line-height: 1.1; margin-top: 20px; margin-bottom: 20px; font-weight: 400; font-family: Audiowide; }
+h2:where(.u-h1-demoted):not(.u-title) { font-size: 1.5rem; line-height: 1.1; margin-top: 20px; margin-bottom: 20px; font-family: Audiowide; font-weight: 400; }
+@media (max-width: 767px) {
+h2:where(.u-h1-demoted).u-title { font-size: 3.75rem; }
+}
+@media (max-width: 575px) {
+h2:where(.u-h1-demoted).u-title { font-size: 3rem; }
+}
+@media (max-width: 575px) {
+h2:where(.u-h1-demoted):not(.u-title) { font-size: 2.25rem; }
+}
+.u-sm h2:where(.u-h1-demoted).u-title { font-size: 3.75rem; }
+.u-xs h2:where(.u-h1-demoted).u-title { font-size: 3rem; }
+.u-xs h2:where(.u-h1-demoted):not(.u-title) { font-size: 2.25rem; }
+.u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > h2:where(.u-h1-demoted).u-title,
+.u-gradient > .u-container-layout > h2:where(.u-h1-demoted).u-title,
+.u-image:not(.u-shading) > .u-container-layout > h2:where(.u-h1-demoted).u-title,
+h2:where(.u-h1-demoted).u-title { color: #ffffff; }
+.u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > h2:where(.u-h1-demoted):not(.u-title),
+.u-gradient > .u-container-layout > h2:where(.u-h1-demoted):not(.u-title),
+.u-image:not(.u-shading) > .u-container-layout > h2:where(.u-h1-demoted):not(.u-title),
+h2:where(.u-h1-demoted):not(.u-title) { color: #478ac9; }
+:where(.u-shading) h2:where(.u-h1-demoted).u-title,
+:where(.u-overlap-contrast .u-header) h2:where(.u-h1-demoted).u-title:not(.u-nav-link):not(.u-btn) { color: #b3b3b3; }
+:where(.u-custom-color-1, .u-custom-color-2, .u-custom-color-3, .u-body-color, .u-palette-1-base, .u-palette-1-dark-3, .u-palette-1-dark-2, .u-palette-1-dark-1, .u-palette-1, .u-palette-1-light-1, .u-palette-2-base, .u-palette-2-dark-3, .u-palette-2-dark-2, .u-palette-2-dark-1, .u-palette-2, .u-palette-2-light-1, .u-palette-3-dark-3, .u-palette-3-dark-2, .u-palette-3-dark-1, .u-palette-4-base, .u-palette-4-dark-3, .u-palette-4-dark-2, .u-palette-4-dark-1, .u-palette-5-dark-3, .u-palette-5-dark-2, .u-palette-5-dark-1, .u-grey-40, .u-grey-30, .u-grey-90, .u-grey-80, .u-grey-75, .u-black, .u-grey-70, .u-grey-60, .u-grey-50, .u-grey-dark-3, .u-grey-dark-2, .u-grey-dark-1, .u-grey, .u-shading) h2:where(.u-h1-demoted):not(.u-title),
+:where(.u-overlap-contrast .u-header) h2:where(.u-h1-demoted):not(.u-title):not(.u-nav-link):not(.u-btn) { color: #adcce9; }
+
+/* The /about-us/ page title, "ABOUT REXDALE MOBILE WASH INC.", was an <h3>; it
+ * is now <h1 class="u-h3-promoted">. These are the theme's h3 rules rewritten
+ * as `h1:where(.u-h3-promoted):not(.u-title)`, which matches the specificity of
+ * the page sheet's `h1:not(.u-title)` rules and, loading later, beats them — so
+ * the heading keeps its h3 look. Its section rule (.u-section-3 .u-text-1)
+ * still wins over these, as it did over the h3 rules. */
+h1:where(.u-h3-promoted):not(.u-title) { margin-block-start:.5rem; margin-block-end:1rem; font-family:inherit; font-weight:500; line-height:1.2; color:inherit; }
+h1:where(.u-h3-promoted):not(.u-title) { font-size:1.75rem; }
+@media print {
+h1:where(.u-h3-promoted):not(.u-title) { orphans:3; widows:3; }
+}
+@media print {
+h1:where(.u-h3-promoted):not(.u-title) { -moz-column-break-after:avoid; break-after:avoid; }
+}
+.u-body h1:where(.u-h3-promoted):not(.u-title) { padding: 0; }
+h1:where(.u-h3-promoted):not(.u-title) { margin-top: 0; margin-bottom: 0.5rem; line-height: 1.2; font-weight: 500; color: inherit; }
+h1:where(.u-h3-promoted):not(.u-title) { font-size: 1.25rem; }
+h1:where(.u-h3-promoted):not(.u-title) { font-family: Roboto,sans-serif; }
+h1:where(.u-h3-promoted):not(.u-title) { font-size: 1.5rem; line-height: 1.2; margin-top: 20px; margin-bottom: 20px; font-family: Audiowide; font-weight: 400; }
+@media (max-width: 575px) {
+h1:where(.u-h3-promoted):not(.u-title) { font-size: 1.5rem; }
+}
+.u-xs h1:where(.u-h3-promoted):not(.u-title) { font-size: 1.5rem; }
+.u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > h1:where(.u-h3-promoted):not(.u-title),
+.u-gradient > .u-container-layout > h1:where(.u-h3-promoted):not(.u-title),
+.u-image:not(.u-shading) > .u-container-layout > h1:where(.u-h3-promoted):not(.u-title),
+h1:where(.u-h3-promoted):not(.u-title) { color: #478ac9; }
+:where(.u-custom-color-1, .u-custom-color-2, .u-custom-color-3, .u-body-color, .u-palette-1-base, .u-palette-1-dark-3, .u-palette-1-dark-2, .u-palette-1-dark-1, .u-palette-1, .u-palette-1-light-1, .u-palette-2-base, .u-palette-2-dark-3, .u-palette-2-dark-2, .u-palette-2-dark-1, .u-palette-2, .u-palette-2-light-1, .u-palette-3-dark-3, .u-palette-3-dark-2, .u-palette-3-dark-1, .u-palette-4-base, .u-palette-4-dark-3, .u-palette-4-dark-2, .u-palette-4-dark-1, .u-palette-5-dark-3, .u-palette-5-dark-2, .u-palette-5-dark-1, .u-grey-40, .u-grey-30, .u-grey-90, .u-grey-80, .u-grey-75, .u-black, .u-grey-70, .u-grey-60, .u-grey-50, .u-grey-dark-3, .u-grey-dark-2, .u-grey-dark-1, .u-grey, .u-shading) h1:where(.u-h3-promoted):not(.u-title),
+:where(.u-overlap-contrast .u-header) h1:where(.u-h3-promoted):not(.u-title):not(.u-nav-link):not(.u-btn) { color: #adcce9; }
+
 
 /* The graffiti card's paragraph is pulled up 38px below 1200px — a leftover of
  * the wide layout where it sat beside the heading rather than under it — so it
@@ -174,13 +259,15 @@
   .u-carousel .u-carousel-item .u-container-layout-1 {
     padding: 18px 14px !important;
   }
-  .u-carousel .u-carousel-item h1 {
+  .u-carousel .u-carousel-item h1,
+  .u-carousel .u-carousel-item h2:where(.u-h1-demoted) {
     font-size: 1.75rem;
     line-height: 1.2;
     margin: 0 !important;
   }
   /* the slide headings carry per-word inline font sizes (60px, 3.75rem) */
-  .u-carousel .u-carousel-item h1 span {
+  .u-carousel .u-carousel-item h1 span,
+  .u-carousel .u-carousel-item h2:where(.u-h1-demoted) span {
     font-size: inherit !important;
   }
   .u-carousel .u-carousel-item .u-btn-1 {
