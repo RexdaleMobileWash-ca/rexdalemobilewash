@@ -174,13 +174,13 @@
   .u-carousel .u-carousel-item .u-container-layout-1 {
     padding: 18px 14px !important;
   }
-  .u-carousel .u-carousel-item h1 {
+  .u-carousel .u-carousel-item :is(h1,div:where(.as-h1)) {
     font-size: 1.75rem;
     line-height: 1.2;
     margin: 0 !important;
   }
   /* the slide headings carry per-word inline font sizes (60px, 3.75rem) */
-  .u-carousel .u-carousel-item h1 span {
+  .u-carousel .u-carousel-item :is(h1,div:where(.as-h1)) span {
     font-size: inherit !important;
   }
   .u-carousel .u-carousel-item .u-btn-1 {
