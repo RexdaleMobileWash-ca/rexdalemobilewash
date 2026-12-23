@@ -354,7 +354,7 @@
 .u-body {
   font-family: 'Open Sans',sans-serif;
 }
-h1,
+:is(h1,div:where(.as-h1)),
 h2,
 h3,
 h4,
@@ -2821,7 +2821,7 @@ a.u-link.u-text-hover-grey-90.hover {
         }
 
         /** common-rules **/
-        h1.u-title
+        :is(h1,div:where(.as-h1)).u-title
         {
         font-size: 4.5rem;
         line-height: 1.1;
@@ -2840,7 +2840,7 @@ a.u-link.u-text-hover-grey-90.hover {
         margin-top: 20px;
         margin-bottom: 20px;
         }
-        h1:not(.u-title)
+        :is(h1,div:where(.as-h1)):not(.u-title)
         {
         font-size: 1.5rem;
         line-height: 1.1;
@@ -2964,13 +2964,13 @@ a.u-link.u-text-hover-grey-90.hover {
         /** publish-rules **/
         /*begin-media rules*/
         @media (max-width: 767px) {
-        h1.u-title
+        :is(h1,div:where(.as-h1)).u-title
         {
         font-size: 3.75rem;
         }
         }
         @media (max-width: 575px) {
-        h1.u-title
+        :is(h1,div:where(.as-h1)).u-title
         {
         font-size: 3rem;
         }
@@ -2982,7 +2982,7 @@ a.u-link.u-text-hover-grey-90.hover {
         }
         }
         @media (max-width: 575px) {
-        h1:not(.u-title)
+        :is(h1,div:where(.as-h1)):not(.u-title)
         {
         font-size: 2.25rem;
         }
@@ -3006,11 +3006,11 @@ a.u-link.u-text-hover-grey-90.hover {
 
         /** cms-rules **/
         /*begin-responsive rules*/
-        .u-sm h1.u-title
+        .u-sm :is(h1,div:where(.as-h1)).u-title
         {
         font-size: 3.75rem;
         }
-        .u-xs h1.u-title
+        .u-xs :is(h1,div:where(.as-h1)).u-title
         {
         font-size: 3rem;
         }
@@ -3018,7 +3018,7 @@ a.u-link.u-text-hover-grey-90.hover {
         {
         font-size: 1.5rem;
         }
-        .u-xs h1:not(.u-title)
+        .u-xs :is(h1,div:where(.as-h1)):not(.u-title)
         {
         font-size: 2.25rem;
         }
@@ -3034,17 +3034,17 @@ a.u-link.u-text-hover-grey-90.hover {
         /** cms-rules **/
 
         /** color-rules **/
-        .u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > h1.u-title,
-        .u-gradient > .u-container-layout > h1.u-title,
-        .u-image:not(.u-shading) > .u-container-layout > h1.u-title,
-        h1.u-title
+        .u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > :is(h1,div:where(.as-h1)).u-title,
+        .u-gradient > .u-container-layout > :is(h1,div:where(.as-h1)).u-title,
+        .u-image:not(.u-shading) > .u-container-layout > :is(h1,div:where(.as-h1)).u-title,
+        :is(h1,div:where(.as-h1)).u-title
         {
         color: #ffffff;
         }
-        .u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > h1:not(.u-title),
-        .u-gradient > .u-container-layout > h1:not(.u-title),
-        .u-image:not(.u-shading) > .u-container-layout > h1:not(.u-title),
-        h1:not(.u-title)
+        .u-overlap.u-overlap-transparent:not(.u-overlap-contrast) .u-header :not(.u-nav-item) > :is(h1,div:where(.as-h1)):not(.u-title),
+        .u-gradient > .u-container-layout > :is(h1,div:where(.as-h1)):not(.u-title),
+        .u-image:not(.u-shading) > .u-container-layout > :is(h1,div:where(.as-h1)):not(.u-title),
+        :is(h1,div:where(.as-h1)):not(.u-title)
         {
         color: #478ac9;
         }
@@ -3147,11 +3147,11 @@ a.u-link.u-text-hover-grey-90.hover {
         /** color-rules **/
 
         /** alt-color-rules **/
-        :where(.u-shading) h1.u-title, :where(.u-overlap-contrast .u-header) h1.u-title:not(.u-nav-link):not(.u-btn)
+        :where(.u-shading) :is(h1,div:where(.as-h1)).u-title, :where(.u-overlap-contrast .u-header) :is(h1,div:where(.as-h1)).u-title:not(.u-nav-link):not(.u-btn)
         {
         color: #b3b3b3;
         }
-        :where(.u-custom-color-1, .u-custom-color-2, .u-custom-color-3, .u-body-color, .u-palette-1-base, .u-palette-1-dark-3, .u-palette-1-dark-2, .u-palette-1-dark-1, .u-palette-1, .u-palette-1-light-1, .u-palette-2-base, .u-palette-2-dark-3, .u-palette-2-dark-2, .u-palette-2-dark-1, .u-palette-2, .u-palette-2-light-1, .u-palette-3-dark-3, .u-palette-3-dark-2, .u-palette-3-dark-1, .u-palette-4-base, .u-palette-4-dark-3, .u-palette-4-dark-2, .u-palette-4-dark-1, .u-palette-5-dark-3, .u-palette-5-dark-2, .u-palette-5-dark-1, .u-grey-40, .u-grey-30, .u-grey-90, .u-grey-80, .u-grey-75, .u-black, .u-grey-70, .u-grey-60, .u-grey-50, .u-grey-dark-3, .u-grey-dark-2, .u-grey-dark-1, .u-grey, .u-shading) h1:not(.u-title), :where(.u-overlap-contrast .u-header) h1:not(.u-title):not(.u-nav-link):not(.u-btn)
+        :where(.u-custom-color-1, .u-custom-color-2, .u-custom-color-3, .u-body-color, .u-palette-1-base, .u-palette-1-dark-3, .u-palette-1-dark-2, .u-palette-1-dark-1, .u-palette-1, .u-palette-1-light-1, .u-palette-2-base, .u-palette-2-dark-3, .u-palette-2-dark-2, .u-palette-2-dark-1, .u-palette-2, .u-palette-2-light-1, .u-palette-3-dark-3, .u-palette-3-dark-2, .u-palette-3-dark-1, .u-palette-4-base, .u-palette-4-dark-3, .u-palette-4-dark-2, .u-palette-4-dark-1, .u-palette-5-dark-3, .u-palette-5-dark-2, .u-palette-5-dark-1, .u-grey-40, .u-grey-30, .u-grey-90, .u-grey-80, .u-grey-75, .u-black, .u-grey-70, .u-grey-60, .u-grey-50, .u-grey-dark-3, .u-grey-dark-2, .u-grey-dark-1, .u-grey, .u-shading) :is(h1,div:where(.as-h1)):not(.u-title), :where(.u-overlap-contrast .u-header) :is(h1,div:where(.as-h1)):not(.u-title):not(.u-nav-link):not(.u-btn)
         {
         color: #adcce9;
         }
