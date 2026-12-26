@@ -427,7 +427,7 @@ strong {
 dfn {
   font-style: italic;
 }
-h1 {
+h1 ,h2:where(.h1-look){
   font-size: 2em;
   margin: 0.67em 0;
 }
@@ -5482,16 +5482,16 @@ html {
   font-size: 1rem;
   line-height: 1.6;
 }
-.u-body h1,
-.u-body h2,
+.u-body h1,.u-body h2:where(.h1-look),
+.u-body h2:where(:not(.h1-look)),
 .u-body h3,
 .u-body h4,
 .u-body h5,
 .u-body h6 {
   padding: 0;
 }
-h1,
-h2,
+h1,h2:where(.h1-look),
+h2:where(:not(.h1-look)),
 h3,
 h4,
 h5,
@@ -5502,10 +5502,10 @@ h6 {
   font-weight: 500;
   color: inherit;
 }
-h1 {
+h1 ,h2:where(.h1-look){
   font-size: 2.25rem;
 }
-h2 {
+h2:where(:not(.h1-look)) {
   font-size: 1.5rem;
 }
 h3 {
