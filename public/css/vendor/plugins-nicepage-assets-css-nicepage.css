@@ -427,7 +427,7 @@ strong {
 dfn {
   font-style: italic;
 }
-h1 {
+h1,div:where(.as-h1) {
   font-size: 2em;
   margin: 0.67em 0;
 }
@@ -5487,7 +5487,7 @@ html {
 .u-body h3,
 .u-body h4,
 .u-body h5,
-.u-body h6 {
+.u-body h6,.u-body div:where(.as-h1) {
   padding: 0;
 }
 h1,
@@ -5495,14 +5495,14 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,div:where(.as-h1) {
   margin-top: 0;
   margin-bottom: 0.5rem;
   line-height: 1.2;
   font-weight: 500;
   color: inherit;
 }
-h1 {
+h1,div:where(.as-h1) {
   font-size: 2.25rem;
 }
 h2 {
