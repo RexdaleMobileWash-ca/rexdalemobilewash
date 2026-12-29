@@ -196,6 +196,14 @@ export function shareImage(
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
+  // The ported copies of these two run past 190 characters, so search results
+  // cut them mid-sentence. Shortened from each page's own text.
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'interiors and exteriors across the GTA, from Rexdale Mobile Wash.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash about mobile truck, fleet and building ' +
+    'washing. Call (416) 244-6497 or send us a message online.',
   // The live page carries /de-icing-service/'s description word for word — a
   // copy-paste in Yoast that leaves two pages competing on the same snippet
   // while saying nothing about bulk water. Replaced with this page's own copy.
@@ -371,6 +379,19 @@ export function enrichJsonLd(
   }
   const graph = doc['@graph'];
   if (!Array.isArray(graph)) return jsonld;
+
+  // This build has no /?s= search handler, so do not advertise one. Page names
+  // carried over as HTML entities ("&#038;") are plain text in JSON-LD.
+  for (const n of graph as Node[]) {
+    if (typesOf(n).includes('WebSite') && Array.isArray(n.potentialAction)) {
+      const kept = (n.potentialAction as Node[]).filter((a) => a['@type'] !== 'SearchAction');
+      if (kept.length) n.potentialAction = kept;
+      else delete n.potentialAction;
+    }
+    for (const item of (n.itemListElement as Node[] | undefined) ?? []) {
+      if (typeof item.name === 'string') item.name = item.name.replace(/&#0?38;|&amp;/g, '&');
+    }
+  }
 
   const org = graph.find((n: Node) => typesOf(n).includes('Organization')) as Node | undefined;
   if (org) {
