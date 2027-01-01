@@ -192,7 +192,7 @@ export function shareImage(
 /**
  * Descriptions the live site is missing or has wrong.
  *
- * Only four pages are touched, and each for a stated reason. Every other page
+ * Only a handful of pages are touched, and each for a stated reason. Every other page
  * keeps Yoast's description exactly as written.
  */
 const DESCRIPTIONS: Record<string, string> = {
@@ -203,6 +203,14 @@ const DESCRIPTIONS: Record<string, string> = {
     'Fast, reliable bulk water delivery across the GTA — construction, ' +
     'landscaping, municipal and industrial. High-capacity tankers, scheduled ' +
     'or on demand.',
+  // Yoast's text on these two runs past 160 characters (196 and 208), so Google
+  // cuts it mid-sentence. Same claims, in the page's own words, short enough to show.
+  buildings:
+    'High pressure washing and power scrubbing for large and small building ' +
+    'interiors and exteriors across the GTA, by Rexdale Mobile Wash.',
+  'contact-us':
+    'Contact Rexdale Mobile Wash for mobile pressure washing and industrial ' +
+    'cleaning across the GTA. Call 1 (416) 244-6497.',
   // The four pages below carry no description at all on the live site, so the
   // snippet is whatever Google scrapes — on these four, that is the navigation
   // menu, which is the same on every page.
